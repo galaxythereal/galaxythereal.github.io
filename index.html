@@ -1,105 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mahmoud Ezzat · Physical AI engineer</title>
-  <meta name="description" content="Mahmoud Ezzat builds systems that sense motion, estimate what is happening and run the model on the hardware where it happens: TensorRT on Jetson, firmware on microcontrollers, and neural networks in Verilog.">
-  <meta property="og:title" content="Mahmoud Ezzat · Physical AI engineer">
-  <meta property="og:description" content="Perception, sensor fusion and ML that run on real hardware.">
-  <meta property="og:image" content="https://github.com/galaxythereal.png">
-  <meta property="og:url" content="https://galaxythereal.github.io/">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="https://github.com/galaxythereal.png">
-  <link rel="stylesheet" href="styles/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahmoud Ezzat</title>
+<meta name="description" content="Mahmoud Ezzat Ibrahim, Physical AI engineer. Winner of MTC-AIC4, first author at IEEE NILES 2026. Perception and motion estimation taken from the sensor to TensorRT, FPGAs and a SkyWater 130 nm chip.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mahmoud Ezzat · Physical AI engineer">
+<meta property="og:description" content="Perception and motion estimation, from the sensor to the silicon.">
+<meta property="og:url" content="https://galaxythereal.github.io/">
+<meta property="og:image" content="https://galaxythereal.github.io/assets/fityan-mk1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://galaxythereal.github.io/">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<link rel="stylesheet" href="styles/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mahmoud Ezzat Ibrahim","alternateName":"Mahmoud Ezzat","jobTitle":"Physical AI engineer","url":"https://galaxythereal.github.io/","image":"https://galaxythereal.github.io/assets/mahmoud-ezzat.jpg","alumniOf":{"@type":"CollegeOrUniversity","name":"Menoufia University, Faculty of Electronic Engineering"},"sameAs":["https://github.com/galaxythereal","https://linkedin.com/in/eng-mahmoud-ezzat"]}
+</script>
 </head>
 <body>
-  <header class="wrap hero">
-    <img class="avatar" src="https://github.com/galaxythereal.png" alt="Mahmoud Ezzat" width="112" height="112">
-    <div>
-      <h1>Mahmoud Ezzat</h1>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="#top">Mahmoud Ezzat</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#paper">Paper</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band intro" id="top">
+    <div class="intro-text">
       <p class="role">Physical AI engineer</p>
-      <p class="lede">I build systems that sense motion, estimate what is happening and run the model on the hardware where it happens: TensorRT on Jetson, firmware on microcontrollers, and neural networks in Verilog, from FPGA to a SKY130 chip.</p>
-      <nav class="links" aria-label="Profiles">
-        <a href="https://github.com/galaxythereal">GitHub</a>
-        <a href="https://linkedin.com/in/eng-mahmoud-ezzat">LinkedIn</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section aria-labelledby="focus">
-      <h2 id="focus">What I work on</h2>
-      <ul class="focus">
-        <li><strong>Perception at the edge.</strong> Object tracking pruned and compiled to TensorRT for Jetson, and IR + depth tracking on Intel RealSense.</li>
-        <li><strong>State estimation and sensor fusion.</strong> Velocity and position from a single IMU, EKF with zero-velocity updates, and camera ground truth that is hardware-synchronized to the IMU.</li>
-        <li><strong>ML in silicon.</strong> INT8 MLP and CNN datapaths in Verilog, verified bit-exact against C golden models and hardened on SKY130.</li>
-        <li><strong>Shipping the device.</strong> Firmware, PCB, enclosure and phone app for a barbell velocity sensor.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="work">
-      <h2 id="work">Selected work</h2>
-      <div class="cards">
-        <article class="card">
-          <h3><a href="https://github.com/galaxythereal/vbt_data_collection">Barbell kinematics corpus</a></h3>
-          <p>A hardware-triggered RealSense + IMU rig, a released ground truth and a camera-free inertial estimator: <strong>84 sessions, 1,400 reviewed repetitions, 30 subjects, five lifts</strong>. With no camera input the estimator finds 94.9&nbsp;% of repetitions and reaches <strong>47.9&nbsp;mm/s RMSE</strong> on peak concentric velocity. Built with Mohamed Salah; paper submitted to NILES 2026.</p>
-          <p class="tags">C++ · Python · ESP32 · RealSense · sensor fusion</p>
-        </article>
-        <article class="card">
-          <h3><a href="https://github.com/galaxythereal/MTC-AIC4_STAGE_II">UETrack for MTC-AIC4</a></h3>
-          <p>Efficient aerial single-object tracking: UETrack pruned to a vision-only core and compiled to a TensorRT FP16 engine for the Jetson Orin Nano, with ONNX Runtime and PyTorch fallbacks. <strong>~93&nbsp;FPS sustained over 74,293 frames</strong> in the Colab T4 validation run.</p>
-          <p class="tags">PyTorch · TensorRT · ONNX · Jetson</p>
-        </article>
-        <article class="card">
-          <h3>VBT accelerator on SKY130 <span class="note">private</span></h3>
-          <p>A single-IMU edge-AI chip: SPI front-end, Gram-Schmidt orientation, biquad filtering, velocity integration, per-rep features and an <strong>INT8 MLP (70→128→64→3)</strong> that classifies the lift. One RTL tree hardens as a Caravel user macro (hardened to GDS, tapeout-ready) and runs unchanged on FPGA. 21/21 Icarus regression, bit-exact against a C golden model.</p>
-          <p class="tags">Verilog · OpenLane · SKY130 · Caravel</p>
-        </article>
-        <article class="card">
-          <h3><a href="https://fityan.lumenlabs.me">Fityan Vector MK1</a></h3>
-          <p>The commercial barbell velocity sensor that grew out of this research: Zephyr firmware on a XIAO nRF54L15 with firmware updates over BLE, a KiCad carrier PCB, a parametric enclosure, and a React Native app whose rep engine runs natively on the phone.</p>
-          <p class="tags">Zephyr · nRF54L15 · KiCad · React Native</p>
-        </article>
-        <article class="card">
-          <h3><a href="https://github.com/galaxythereal/arty_a7_icm42688-p">IMU streaming and EKF on an Arty A7</a></h3>
-          <p>SPI burst polling and ~1&nbsp;kHz UART streaming in Verilog, with a host-side 13-state EKF and zero-velocity updates, built with an open toolchain. 123/123 RTL tests and the estimator tests run in CI.</p>
-          <p class="tags">Verilog · Yosys · nextpnr · Python</p>
-        </article>
-        <article class="card">
-          <h3><a href="https://github.com/galaxythereal/IEEE_CASS_Digital_Design_Competition">LeNet-5 CNN on FPGA</a></h3>
-          <p>An MNIST classifier as pure hardware on an Arty A7: systolic PE array, convolution, max-pool and fully connected layers and a master FSM in Verilog. IEEE CASS Seasonal School 2025 digital competition.</p>
-          <p class="tags">Verilog · FPGA · CNN</p>
-        </article>
+      <h1>Mahmoud Ezzat</h1>
+      <p class="lede">I build perception and motion-estimation systems and take them to the hardware they run on: TensorRT on Jetson, firmware on microcontrollers, and RTL for FPGAs and a SkyWater&nbsp;130&nbsp;nm chip.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:mahmoudezzat.ebrahim@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/galaxythereal">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/eng-mahmoud-ezzat">LinkedIn</a>
       </div>
-    </section>
-
-    <section aria-labelledby="more">
-      <h2 id="more">More</h2>
-      <ul class="more">
-        <li><a href="https://github.com/galaxythereal/IR_Tracking">IR tracker for the RealSense D455</a>: fast IR + depth tracking in C++ with a Kalman filter, coast mode and 3D velocity.</li>
-        <li><a href="https://github.com/galaxythereal/FEEG">EEG classification for MTC-AIC3</a>: separate SSVEP and Motor Imagery pipelines merged into one submission.</li>
-        <li><a href="https://github.com/galaxythereal/systolic_demo">4×4 systolic array teaching demo</a> on an Artix-7, with the dataflow shown on the board's LEDs.</li>
-        <li><a href="https://github.com/galaxythereal/Kernel_Monitor">Linux kernel monitoring module</a> and its user-space client.</li>
-        <li><a href="https://github.com/galaxythereal/OMR-System">Optical mark recognition</a> for grading bubble sheets from photos.</li>
-        <li><a href="https://galaxythereal.github.io/c55x-debugger/">TI C55x DSP assembly simulator</a> in the browser.</li>
-        <li><a href="https://github.com/steveicarus/iverilog/pull/1482">A pull request to Icarus Verilog</a> that explains why an input or inout port is not a valid procedural l-value.</li>
+    </div>
+    <aside class="intro-side" aria-label="Highlights">
+      <img class="portrait" src="assets/mahmoud-ezzat.jpg" alt="Portrait of Mahmoud Ezzat" width="450" height="600">
+      <ul class="facts">
+        <li><b>Winner, 1st Place</b><span>MTC-AIC4, the 4th International AI Competition</span></li>
+        <li><b>First author</b><span>IEEE NILES 2026</span></li>
+        <li><b>B.Sc. Electronic Engineering</b><span>Menoufia University, 2026 · CGPA 3.57/4.00</span></li>
       </ul>
-    </section>
+    </aside>
+  </section>
 
-    <section aria-labelledby="education">
-      <h2 id="education">Education and training</h2>
-      <ul class="more">
-        <li><strong>Computer Engineering</strong>, Faculty of Electronic Engineering, Menoufia University.</li>
-        <li><strong>Embedded systems</strong>, Information Technology Institute (ITI): <a href="https://github.com/galaxythereal/ITI-AVR-Development">ATmega32 drivers and projects</a>.</li>
-        <li><strong>Embedded Linux</strong>: <a href="https://github.com/galaxythereal/ODC-Embedded-Linux-Development">shell scripting exercises</a>.</li>
-        <li><strong>ALX Software Engineering</strong>, 2023.</li>
-      </ul>
-    </section>
-  </main>
+  <section class="band route" aria-labelledby="route-title">
+    <h2 id="route-title">From the sensor to the silicon</h2>
+    <ol class="stations">
+      <li>
+        <span class="step">Sense</span>
+        <span class="num">0.92&nbsp;ms</span>
+        <p>Median camera–IMU alignment. An Intel RealSense D455 triggers a TDK ICM-42688-P sampling at 1&nbsp;kHz.</p>
+      </li>
+      <li>
+        <span class="step">Estimate</span>
+        <span class="num">13 states</span>
+        <p>Extended Kalman filter with zero-velocity updates behind an FPGA IMU stream verified by 123/123 RTL tests.</p>
+      </li>
+      <li>
+        <span class="step">Learn</span>
+        <span class="num">77.8&nbsp;mm/s</span>
+        <p>Peak-velocity RMSE, down from about 103, with an INT8 MLP correcting a physics model.</p>
+      </li>
+      <li>
+        <span class="step">Deploy</span>
+        <span class="num">2.08×</span>
+        <p>Faster aerial tracker after pruning and TensorRT: 4.66&nbsp;ms a frame on a Tesla T4, with no loss in accuracy.</p>
+      </li>
+      <li>
+        <span class="step">Silicon</span>
+        <span class="num">130&nbsp;nm</span>
+        <p>A bit-exact fixed-point C golden model, specification and test vectors for a SkyWater chip's RTL. Tape-out in progress.</p>
+      </li>
+    </ol>
+  </section>
 
-  <footer class="wrap">
-    <p>Open to Physical AI, robotics perception, AI/ML engineering and edge-inference roles. Experience and CV are on <a href="https://linkedin.com/in/eng-mahmoud-ezzat">LinkedIn</a>.</p>
-  </footer>
+  <section class="band" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Selected work</h2>
+
+    <article class="case">
+      <div class="case-text">
+        <p class="kicker">MTC-AIC4 · Winner, 1st Place · 2026</p>
+        <h3>Efficient aerial object tracking, audited</h3>
+        <p>With Marina Mohsen as team SecondPass, I compared three trackers on accuracy and deployability: a 7.09&nbsp;M-parameter tracker trained from scratch, TrackingMamba, and UETrack. TrackingMamba had no path to TensorRT and the small model lacked the data, so UETrack was fine-tuned on 543 aerial sequences and pruned to a 26.62&nbsp;M-parameter vision-only core.</p>
+        <p>The audit behind it became a paper: an optimization that is exact in algebra passed every per-frame check and still lost 2.81 AUC points in closed loop.</p>
+        <p class="links"><a href="https://github.com/galaxythereal/MTC-AIC4_STAGE_II">Code and evaluation package</a><a href="#paper">The paper</a></p>
+      </div>
+      <dl class="figs">
+        <div><dt>2.08×</dt><dd>faster than the eager model</dd></div>
+        <div><dt>4.66&nbsp;ms</dt><dd>per frame on a Tesla T4</dd></div>
+        <div><dt>+0.007</dt><dd>AUC change from the speed-up</dd></div>
+        <div><dt>−2.81</dt><dd>AUC lost closed-loop by an exact cache</dd></div>
+      </dl>
+    </article>
+
+    <article class="case">
+      <div class="case-text">
+        <p class="kicker">Graduation research · sponsored by ChipFoundry · 2025–2026</p>
+        <h3>Edge-AI inertial motion estimation</h3>
+        <p>As technical lead, I built a hardware-synchronized RGB-D and IMU rig, collected 84 sessions from 42 participants, and wrote the labelling tool that refuses to export until every movement phase is verified.</p>
+        <p>The error analysis found that finding the repetitions, not integration drift, limits accuracy. The chip got the model it could implement: I chose an FFT-free INT8 MLP over a more accurate one that needed an FFT block, and delivered its golden model for the SkyWater 130&nbsp;nm RTL.</p>
+        <p class="links"><a href="https://github.com/galaxythereal/vbt_data_collection">Acquisition system and corpus</a></p>
+      </div>
+      <figure class="shot">
+        <img src="assets/bar-path.webp" alt="Bar paths and vertical velocity of five repetitions: the IMU estimate traced over the camera reference" width="1600" height="678" loading="lazy">
+        <figcaption>Bar path and velocity of five lifts: the IMU estimate (red) against the camera reference.</figcaption>
+      </figure>
+    </article>
+
+    <article class="case">
+      <div class="case-text">
+        <p class="kicker">Product · 2026</p>
+        <h3>Fityan Vector MK1</h3>
+        <p>The barbell velocity sensor that grew out of the research. It locks onto the end of the bar and puts the speed of every rep on the lifter's phone.</p>
+        <p>Inside: Zephyr firmware on a XIAO nRF54L15 with firmware updates over Bluetooth, a KiCad carrier board and a parametric enclosure. The rep engine runs natively in a React Native app on the phone.</p>
+        <p class="links"><a href="https://fityan.lumenlabs.me">fityan.lumenlabs.me</a></p>
+      </div>
+      <figure class="shot dark">
+        <img src="assets/fityan-mk1.webp" alt="Fityan Vector MK1 mounted on the end of a barbell" width="1400" height="875" loading="lazy">
+      </figure>
+    </article>
+
+    <article class="case">
+      <div class="case-text">
+        <p class="kicker">MTC-AIC3 · 5th of 215 teams · 2025</p>
+        <h3>EEG brain–computer interface decoding</h3>
+        <p>An attention-augmented FEEGNet for 8-channel EEG from 45 subjects, benchmarked against CCA, TRCA and Riemannian-geometry features, and fast enough for real time. Faculty advisor: Prof. Marwa Shouman.</p>
+        <p class="links"><a href="https://github.com/galaxythereal/FEEG">Code</a></p>
+      </div>
+      <dl class="figs two">
+        <div><dt>93%</dt><dd>SSVEP accuracy, cross-validated</dd></div>
+        <div><dt>0.28</dt><dd>real-time factor</dd></div>
+      </dl>
+    </article>
+
+    <div class="grid">
+      <a class="tile" href="https://github.com/galaxythereal/IEEE_CASS_Digital_Design_Competition">
+        <h3>LeNet-5 inference engine on FPGA</h3>
+        <p>Every layer in Verilog on an Artix-7: 8-bit fixed point (Q4.4), 24-bit accumulators on DSP slices, ping-pong buffers and an FSM controller. IEEE CASS 2025.</p>
+      </a>
+      <a class="tile" href="https://github.com/galaxythereal/arty_a7_icm42688-p">
+        <h3>FPGA IMU streaming and state estimation</h3>
+        <p>SPI and UART cores on an Arty A7 verified by 123/123 RTL tests in CI, feeding a 13-state EKF with zero-velocity updates.</p>
+      </a>
+      <a class="tile" href="https://github.com/galaxythereal/OMR-System">
+        <h3>Automated exam grading</h3>
+        <p>A CNN-based optical mark recognition pipeline, 99.2% accurate, used to grade 200+ students.</p>
+      </a>
+      <a class="tile" href="https://github.com/galaxythereal/IR_Tracking">
+        <h3>IR + depth tracking on RealSense</h3>
+        <p>Fast object tracking in C++ with a Kalman filter, coast mode and 3D velocity.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="band paper" id="paper" aria-labelledby="paper-title">
+    <h2 id="paper-title">Publication</h2>
+    <div class="cite">
+      <p class="cite-title">Per-Frame Equivalence Is Not Closed-Loop Equivalence: Auditing the Embedded Deployment of an Aerial Object Tracker</p>
+      <p><b>M. E. Ibrahim</b> and M. Mohsen. Presented at the 8th Novel Intelligent and Leading Emerging Sciences Conference (IEEE NILES), Giza, Egypt, October 2026. To be published in IEEE Xplore.</p>
+      <p>Paired cluster bootstraps over sequences resolve differences of 0.02 AUC points, and show that the network is only 53% of wall-clock time over 74,293 frames.</p>
+      <p class="links"><a href="https://github.com/galaxythereal/MTC-AIC4_STAGE_II">Code, exported graph and analysis scripts</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="experience" aria-labelledby="exp-title">
+    <h2 id="exp-title">Experience</h2>
+    <ol class="timeline">
+      <li>
+        <span class="when">2025–26</span>
+        <div>
+          <h3>ChipFoundry <span>Hardware/software research engineer and technical lead</span></h3>
+          <p>Sponsored graduation research on edge-AI inertial motion estimation, from the acquisition rig to the golden model for a SkyWater 130&nbsp;nm chip, with ChipFoundry's engineers on the RTL-to-physical flow. Supervisor: Prof. Osama F. Zahran. Remote.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2025–</span>
+        <div>
+          <h3>Business Development Institute <span>Software engineer, learning platform</span></h3>
+          <p>A white-label learning platform for three institutes serving 3,000+ users: a Next.js web app, a React Native app on the App Store and Google Play, and PostgreSQL. I moved production to self-hosted Docker Compose and built the CI/CD pipeline. Cairo.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2026</span>
+        <div>
+          <h3>Nissan Motor Corporation, Egypt <span>Digital transformation engineer intern</span></h3>
+          <p>Optimized a legacy manufacturing-operations system with the MSPO/IE department and deployed it internally. 6th of October, Giza.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="band about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <div class="cols">
+      <div>
+        <h3>Education</h3>
+        <p><b>B.Sc. in Electronic Engineering, Computer Science &amp; Engineering Program</b><br>Faculty of Electronic Engineering, Menoufia University, 2021–2026. CGPA 3.57/4.00; thesis graded A+.</p>
+        <p>Harvard Professional Certificate in Tiny Machine Learning (2025), QNX real-time programming (2025), and diplomas in FPGA design (NTI, 2025) and embedded Linux (Orange Digital Center and AMIT, 2024).</p>
+      </div>
+      <div>
+        <h3>Leadership</h3>
+        <p><b>Founder of the Menouf Undergraduate Research Community.</b> 45+ members in its first year, with working groups on EEG, inertial sensing, object tracking and hardware acceleration; its first IEEE paper came out of it. I now advise its teams.</p>
+        <p><b>Team President, Enactus Menoufia University</b> (2023–2024). 120+ members; 1st place in the GIZ Agribusiness competition and the Juhayna Sustainability Award.</p>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <dl class="skills">
+          <dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, OpenCV, TensorRT, ONNX Runtime, INT8 quantization, pruning</dd>
+          <dt>Signals</dt><dd>Kalman/EKF, sensor fusion, IMU processing, EEG (CCA, TRCA, Riemannian geometry)</dd>
+          <dt>Hardware</dt><dd>Verilog, Vivado, Icarus Verilog, FPGA, C/C++, Zephyr, FreeRTOS, embedded Linux, SPI, I2C, UART</dd>
+          <dt>Software</dt><dd>Python, TypeScript, React, Next.js, React Native, PostgreSQL, Docker, GitHub Actions</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Open to Physical AI, robotics perception and edge-AI roles, and to graduate research</h2>
+    <div class="actions">
+      <a class="btn invert" href="mailto:mahmoudezzat.ebrahim@gmail.com">mahmoudezzat.ebrahim@gmail.com</a>
+      <a class="btn ghost" href="https://linkedin.com/in/eng-mahmoud-ezzat">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/galaxythereal">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <p>Mahmoud Ezzat Ibrahim · Giza, Egypt</p>
+  <p>Arabic (native) · English (fluent)</p>
+</footer>
 </body>
 </html>
